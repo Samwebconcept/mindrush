@@ -1,0 +1,32 @@
+{
+  "name": "mindrush",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "npm": ">=11"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @mindrush/web",
+    "dev:web": "npm run dev --workspace @mindrush/web",
+    "dev:server": "npm run dev --workspace @mindrush/server",
+    "build": "npm run build --workspace @mindrush/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

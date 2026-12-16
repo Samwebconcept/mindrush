@@ -1,0 +1,19 @@
+node_modules/
+**/node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+*.pem
+
+# Capacitor-generated native projects and build output
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/www/
