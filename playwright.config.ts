@@ -5,6 +5,9 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     ...devices["Desktop Chrome"],
+    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+      : undefined,
   },
   webServer: {
     command: "npm run dev:web",
