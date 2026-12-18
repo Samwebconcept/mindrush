@@ -2,9 +2,9 @@
 
 **Think Fast. Solve Smart. Beat Everyone.**
 
-MINDRUSH is a competitive brain puzzle platform for web and Android. This
-repository currently contains a playable browser-only practice prototype;
-authentication and competitive services remain future work.
+MINDRUSH is a brain puzzle platform for web and Android. The web app currently
+provides a playable, browser-only solo game; authentication and live competitive
+services are not connected yet.
 
 ## Requirements
 
@@ -23,11 +23,27 @@ The web app is available at [http://localhost:3000](http://localhost:3000).
 ## Current playable scope
 
 - Logic Rush, Memory Flash, and Math Attack, with five rounds per run.
+- A UTC Daily Five set that changes each day.
 - Timed answers, immediate feedback, and a speed-weighted practice score.
-- No account, database, network service, saved history, or ranked results.
+- Difficulty selection, pause/resume, exit confirmation, and optional sound.
+- Local XP, best scores, daily streaks, and achievements stored in this browser.
 
-Practice answers and scores run in the browser and are not authoritative for
-competitive play.
+Local progress can be cleared with browser site data and is not synced to an
+account. Puzzle answers and scores are client-side, so scores are not valid for
+ranked competition.
+
+## Backend status
+
+The Supabase migration in `supabase/migrations` defines the initial profile,
+puzzle, daily challenge, match, and leaderboard schema with row-level security
+and trusted result RPCs. It has not been applied to a Supabase project or
+validated against a live database. The multiplayer server is currently only a
+health endpoint; guest sign-in, profile synchronization, ranked matchmaking,
+friends, and public leaderboards are not yet available.
+
+Practice mode does not require Supabase. Applying the migration alone does not
+enable those services; they also need server-side implementation and project
+configuration.
 
 ## Workspace map
 
@@ -54,5 +70,5 @@ npm run test:e2e      # Run browser tests
 npm run build         # Build the web app
 ```
 
-No database project or credentials are required to play the prototype. Never
+No database project or credentials are required to play the solo game. Never
 commit `.env` files or private service credentials.

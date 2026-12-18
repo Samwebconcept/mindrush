@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   calculateAccuracy,
   calculateAnswerPoints,
+  createDailyQuestions,
   createPracticeQuestions,
   PRACTICE_ROUNDS,
   QUESTION_TIME_SECONDS,
+  timeLimitForDifficulty,
   type PracticeMode,
 } from "./practice";
 
@@ -32,6 +34,28 @@ describe("createPracticeQuestions", () => {
     expect(question.preview).toBeDefined();
     expect(question.options).toContain(question.preview?.join("|"));
   });
+
+  it("supports three distinct difficulty time limits", () => {
+    expect(timeLimitForDifficulty("easy")).toBe(30);
+    expect(timeLimitForDifficulty("medium")).toBe(20);
+    expect(timeLimitForDifficulty("hard")).toBe(15);
+  });
+
+  it("generates the same five mixed daily puzzles for each player on a UTC date", () => {
+    const first = createDailyQuestions("2026-12-18");
+    const second = createDailyQuestions("2026-12-18");
+
+    expect(first).toHaveLength(5);
+    expect(first.map((question) => question.prompt)).toEqual(
+      second.map((question) => question.prompt),
+    );
+    expect(new Set(first.map((question) => question.mode))).toEqual(
+      new Set(["logic", "memory", "math"]),
+    );
+    expect(() => createDailyQuestions("2026-02-30")).toThrow(
+      "Daily challenge date must be a valid UTC YYYY-MM-DD date.",
+    );
+  });
 });
 
 describe("practice scoring", () => {
@@ -45,5 +69,14 @@ describe("practice scoring", () => {
   it("calculates rounded accuracy and handles an empty session", () => {
     expect(calculateAccuracy(2, 3)).toBe(67);
     expect(calculateAccuracy(0, 0)).toBe(0);
+  });
+
+  it("produces different numeric question sets when the random seed differs", () => {
+    const first = createPracticeQuestions("math", () => 0.1);
+    const second = createPracticeQuestions("math", () => 0.8);
+
+    expect(first.map((question) => question.prompt)).not.toEqual(
+      second.map((question) => question.prompt),
+    );
   });
 });

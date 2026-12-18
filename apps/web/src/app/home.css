@@ -136,6 +136,59 @@
   font-size: 12px;
 }
 
+.daily-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 54px;
+  padding: 22px;
+  border: 1px solid rgb(54 214 242 / 24%);
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse at 2% 50%, rgb(54 214 242 / 10%), transparent 48%),
+    var(--surface);
+}
+
+.daily-art {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border: 1px solid rgb(54 214 242 / 30%);
+  border-radius: 13px;
+  background: rgb(54 214 242 / 9%);
+  color: var(--cyan);
+  font-size: 24px;
+}
+
+.daily-copy {
+  flex: 1;
+}
+
+.daily-copy .eyebrow {
+  margin: 0 0 6px;
+}
+
+.daily-copy h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.daily-copy p:not(.eyebrow) {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.daily-countdown {
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
 .mode-section {
   margin-bottom: 64px;
 }
@@ -145,6 +198,21 @@
   align-items: end;
   justify-content: space-between;
   margin-bottom: 18px;
+}
+
+.daily-card {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+}
+
+.daily-copy {
+  min-width: calc(100% - 70px);
+}
+
+.daily-card > button {
+  width: 100%;
 }
 
 .section-heading .eyebrow {
@@ -161,6 +229,92 @@
   padding-bottom: 3px;
   color: var(--muted);
   font-size: 12px;
+}
+
+.section-heading > span {
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-panel {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 30px;
+  margin: 0 0 58px;
+  padding: 20px;
+  border: 1px solid rgb(167 178 204 / 13%);
+  border-radius: 10px;
+  background: rgb(16 23 43 / 70%);
+}
+
+.settings-panel .eyebrow {
+  margin: 0 0 5px;
+}
+
+.settings-panel h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.difficulty-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+
+.difficulty-picker legend {
+  margin-right: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.setting-choice {
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.setting-choice--selected {
+  border-color: rgb(55 125 255 / 38%);
+  background: rgb(55 125 255 / 12%);
+  color: #a9c5ff;
+}
+
+.sound-setting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.sound-setting span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sound-setting strong {
+  font-size: 11px;
+}
+
+.sound-setting small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.sound-setting input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
 }
 
 .modes {
@@ -292,6 +446,96 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.game-topline {
+  gap: 12px;
+}
+
+.game-topline .mode-label {
+  margin-left: auto;
+}
+
+.instructions-view {
+  width: min(560px, 100%);
+  margin: auto;
+  padding: 72px 0;
+}
+
+.instructions-view h1 {
+  margin: 0;
+  font-size: clamp(42px, 8vw, 64px);
+  letter-spacing: -0.07em;
+}
+
+.instructions-view .results-intro {
+  margin: 12px 0 24px;
+}
+
+.instruction-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 20px 20px 42px;
+  border: 1px solid rgb(167 178 204 / 13%);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.instruction-list li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.instructions-view .practice-disclaimer {
+  margin: 14px 0 22px;
+  text-align: left;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(5 8 17 / 78%);
+  backdrop-filter: blur(7px);
+}
+
+.game-modal {
+  width: min(420px, 100%);
+  padding: 28px;
+  border: 1px solid rgb(167 178 204 / 20%);
+  border-radius: 12px;
+  background: #141c31;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+
+.game-modal .eyebrow {
+  margin: 0 0 10px;
+}
+
+.game-modal h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+
+.game-modal > p:not(.eyebrow) {
+  margin: 11px 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
 }
 
 .text-button {
@@ -577,6 +821,26 @@
   line-height: 1.5;
 }
 
+.feedback-next {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  padding: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.feedback-next span {
+  color: var(--cyan);
+}
+
 .feedback--correct {
   border-color: rgb(53 214 160 / 30%);
   background: rgb(53 214 160 / 7%);
@@ -684,6 +948,33 @@
   font-weight: 400;
 }
 
+.progress-summary {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 1px solid rgb(55 200 157 / 28%);
+  border-radius: 9px;
+  background: rgb(55 200 157 / 6%);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.progress-summary p {
+  margin: 0;
+}
+
+.progress-summary strong {
+  color: #61e6bb;
+}
+
+.progress-save-error {
+  margin: 14px 0 0;
+  color: #ff9a9a;
+  font-size: 13px;
+  text-align: center;
+}
+
 .results-actions {
   display: flex;
   justify-content: center;
@@ -698,6 +989,19 @@
 
   .mode-card {
     min-height: 195px;
+  }
+
+  .settings-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+  }
+
+  .settings-panel > div {
+    grid-column: 1 / -1;
+  }
+
+  .sound-setting {
+    justify-self: end;
   }
 }
 
@@ -736,12 +1040,33 @@
     gap: 9px;
   }
 
+  .settings-panel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .settings-panel > div {
+    grid-column: auto;
+  }
+
+  .sound-setting {
+    justify-self: start;
+  }
+
   .mode-card {
     min-height: 205px;
   }
 
   .game-view {
     padding-top: 22px;
+  }
+
+  .game-topline {
+    flex-wrap: wrap;
+  }
+
+  .game-topline .mode-label {
+    margin-left: auto;
   }
 
   .game-heading {
@@ -786,6 +1111,14 @@
 
   .results-actions {
     flex-direction: column;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
   }
 
   .results-actions button {
