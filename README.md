@@ -3,8 +3,8 @@
 **Think Fast. Solve Smart. Beat Everyone.**
 
 MINDRUSH is a competitive brain puzzle platform for web and Android. This
-repository is the development baseline; gameplay, authentication, and
-competitive services will be implemented in deliberate, testable phases.
+repository currently contains a playable browser-only practice prototype;
+authentication and competitive services remain future work.
 
 ## Requirements
 
@@ -15,13 +15,19 @@ competitive services will be implemented in deliberate, testable phases.
 
 ```bash
 npm install
-cp .env.example apps/web/.env.local
 npm run dev
 ```
 
 The web app is available at [http://localhost:3000](http://localhost:3000).
-Supabase-backed features remain unavailable until the local environment values
-are configured.
+
+## Current playable scope
+
+- Logic Rush, Memory Flash, and Math Attack, with five rounds per run.
+- Timed answers, immediate feedback, and a speed-weighted practice score.
+- No account, database, network service, saved history, or ranked results.
+
+Practice answers and scores run in the browser and are not authoritative for
+competitive play.
 
 ## Workspace map
 
@@ -48,5 +54,5 @@ npm run test:e2e      # Run browser tests
 npm run build         # Build the web app
 ```
 
-No Supabase project or production credentials are required to run the initial
-web shell. Never commit `.env` files or private service credentials.
+No database project or credentials are required to play the prototype. Never
+commit `.env` files or private service credentials.
