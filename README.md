@@ -9,7 +9,7 @@ competitive services will be implemented in deliberate, testable phases.
 ## Requirements
 
 - Node.js 22 or later
-- npm 11 or later
+- npm 10 or later
 
 ## Getting started
 
